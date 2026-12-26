@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@theme {
+  --color-kcc-red: #e8141c;
+  --color-kcc-red-dark: #b50f16;
+  --color-kcc-red-soft: #fff1f1;
+  --color-kcc-green: #0b5d1e;
+  --color-kcc-green-dark: #074114;
+  --color-kcc-yellow: #ffd60a;
+  --color-kcc-peach: #fff6ef;
+  --color-kcc-cream: #fffaf5;
+
+  --font-sans: "Poppins", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Roboto, Arial, sans-serif;
+  --font-script: "Pacifico", "Brush Script MT", cursive;
+
+  --radius-kcc: 12px;
+  --radius-kcc-lg: 18px;
+
+  --shadow-card: 0 4px 18px rgba(23, 20, 20, 0.07);
+  --shadow-lift: 0 14px 34px rgba(23, 20, 20, 0.14);
+  --shadow-header: 0 6px 20px rgba(0, 0, 0, 0.18);
+
+  --animate-fade-up: fade-up 0.5s ease-out both;
+  --animate-pop: pop 0.25s ease-out both;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes pop {
+    from {
+      transform: scale(0.85);
+      opacity: 0;
+    }
+    to {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-kcc-cream);
+  color: #1c1917;
+}
+
+/* Utility: keep card text tidy */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@utility text-balance-title {
+  text-wrap: balance;
+}
+
+/* Focus ring for keyboard users on the brand red */
+:where(a, button, input, textarea, select, [tabindex]):focus-visible {
+  outline: 3px solid var(--color-kcc-yellow);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
